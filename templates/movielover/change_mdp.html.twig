@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block title %}Changer de mot de passe{% endblock %}
+
+{% block body %}
+
+{% for message in app.flashes('mdp_error') %}
+    {{ message }}
+{% endfor %}
+
+<h1>Changer de mot de passe</h1>
+
+
+
+{{ form_start(form) }}
+
+    {{ form_label(form.oldPassword) }}
+    {{ form_widget(form.oldPassword) }}
+
+    {{ form_label(form.plainPassword.first) }}
+    {{ form_widget(form.plainPassword.first) }}
+
+    {{ form_label(form.plainPassword.second) }}
+    {{ form_widget(form.plainPassword.second) }}
+
+    <button type="submit">Mettre à jour</button>
+
+{{ form_end(form) }}
+
+<a href="{{ path('app_home') }}">← Retour</a>
+
+{% endblock %}

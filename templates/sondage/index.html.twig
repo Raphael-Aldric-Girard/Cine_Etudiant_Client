@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block title %}afficher les sondages en cours{% endblock %}
+
+{% block body %}
+
+{% for vote_success in app.flashes('vote_success') %}
+    {{ vote_success }}
+{% endfor %}
+
+<section class="hero">
+
+<!-- va afficher tous les sondages en cours -->
+{% for sondage in sondages %}
+    <p>sondage du {{ sondage.dateProjection|date('Y-m-d') }}</p>
+    <!-- bouton pour voter -->
+    <a href="{{ path('app_sondage_sondage', {'id_sondage': sondage.id}) }}" class="btn-vote">Voter</a>
+
+</section>
+{% endfor %}
+{% endblock %}

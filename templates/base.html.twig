@@ -3,22 +3,45 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        
         {% block stylesheets %}
+            {# Ici, les styles communs à toutes les pages #}
         {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
+    
     <body>
+        {# Garde la barre de navigation HORS du block body si elle est commune #}
+        
+        <nav class="navbar">
+           
+            <div class="navbar-left">
+            
+                <a href="{{ path('app_home') }}" class="navbar-brand">home</a>
+                <a href="{{ path('app_sondage') }}" class="nav-btn">Sondages</a>
+            {#    
+                <a href="{{ path('app_movie_index') }}" class="nav-btn">Noter les films</a>
+            #}
+                {% if app.user %}
+                    <a href="{{ path('app_change_password') }}" class="nav-btn">Changer de mot de passe</a>
+                {% endif %}
+            </div>
+
+            <div class="navbar-right">
+                {% if app.user %}
+                    <a href="{{ path('app_logout') }}" class="btn-logout">
+                        ↪ Déconnexion
+                    </a>
+                {% endif %}
+            </div>
+
+        </nav>
+        
+
+        {# Le contenu spécifique de chaque page viendra ICI #}
         {% block body %}{% endblock %}
     </body>
 </html>

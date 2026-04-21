@@ -1,0 +1,28 @@
+{% extends "base.html.twig" %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block title %}les films du sondage en cours{% endblock %}
+
+{% block body %}
+
+<section class="hero">
+
+{% for error in app.flashes('error') %}
+    {{ error }}
+{% endfor %}
+
+
+
+<!-- va afficher tous les films du sondage en cours -->
+{% for choixFilm in choixFilms %}
+    <p>{{ choixFilm.film.title }}</p>
+    <img src="{{ choixFilm.film.posterPath }}" alt="{{ choixFilm.film.title }}">
+    <a href="{{ path('app_sondage_vote', {'id': choixFilm.id}) }}">Voter pour ce film</a>
+    
+
+</section>
+{% endfor %}
+{% endblock %}

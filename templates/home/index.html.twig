@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+{% for mdp_success in app.flashes('mdp_success') %}
+    {{ mdp_success }}
+{% endfor %}
+
+
+{# === HERO === #}
+<section class="hero">
+    <p class="hero-label">Bienvenue sur la plateforme</p>
+    <h1 class="hero-title">Votez.<br>Notez.<br><span>Découvrez.</span></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-text">
+        Participez aux sondages, notez vos films préférés et découvrez
+        les choix de la communauté. Connectez-vous pour commencer.
+    </p>
+</section>
+
+{% endblock %}
