@@ -14,7 +14,7 @@
     </head>
     
     <body>
-        {# Garde la barre de navigation HORS du block body si elle est commune #}
+        {# Garde la barre de navigation HORS du block body si elle est commune   #}
         
         <nav class="navbar">
            
@@ -28,11 +28,15 @@
                 {% if app.user %}
                     <a href="{{ path('app_change_password') }}" class="nav-btn">Changer de mot de passe</a>
                 {% endif %}
+
+                {% if app.user %}
+                    <a href="{{ path('app_rating_historique', {'year': 'now'|date('Y')}) }}" class="nav-btn">Voter pour votre film préféré de l'année</a>
+                {% endif %}
             </div>
 
             <div class="navbar-right">
                 {% if app.user %}
-                    <a href="{{ path('app_logout') }}" class="btn-logout">
+                    <a href="{{ path('app_logout' ) }}" class="btn-logout">
                         ↪ Déconnexion
                     </a>
                 {% endif %}

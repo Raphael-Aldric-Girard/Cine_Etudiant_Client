@@ -54,8 +54,8 @@ class MovieloverController extends AbstractController
         $form->handleRequest($request);
 
         //on vérifie que le formulaire est soumis et valide
-        if ($form->isSubmitted() && $form->isValid()) {
-            dd('formulaire soumis');
+        if ($form->isSubmitted()) {
+            
             //on récupère le mot de passe clair du champ 'oldPassword'
             $oldPassword = $form->get('oldPassword')->getData();
 

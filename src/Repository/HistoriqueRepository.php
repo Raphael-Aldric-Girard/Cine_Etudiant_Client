@@ -5,6 +5,9 @@ namespace App\Repository;
 use App\Entity\Historique;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\ChoixFilm;
+
+
 
 /**
  * @extends ServiceEntityRepository<Historique>
@@ -40,4 +43,15 @@ class HistoriqueRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    // fonction pour aller chercher les films dans l'historique de l'année en cours
+    public function findFilmsByYear($year): array
+{
+    return $this->createQueryBuilder('h')
+        ->andWhere('h.date_histo LIKE :year')
+        ->setParameter('year', $year . '%')
+        ->getQuery()
+        ->getResult();
+}
+
 }

@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\ChoixFilm;
 
 #[ORM\Entity(repositoryClass: HistoriqueRepository::class)]
 class Historique
@@ -21,7 +22,7 @@ class Historique
 
     #[ORM\OneToOne(cascade: ['persist', 'remove'])] 
     #[ORM\JoinColumn(nullable: false)] 
-    private ?choixfilm $id_choixfilm = null;
+    private ?ChoixFilm $id_ChoixFilm = null;
 
 
     /**
@@ -53,29 +54,19 @@ class Historique
         return $this;
     }
 
-    public function getIdMovie(): ?choixfilm
+    public function getId_ChoixFilm(): ?ChoixFilm
     {
-        return $this->id_movie;
+        return $this->id_ChoixFilm;
     }
 
-    public function setIdMovie(choixfilm $id_movie): static
+    public function setId_ChoixFilm(ChoixFilm $id_ChoixFilm): static
     {
-        $this->id_movie = $id_movie;
+        $this->id_ChoixFilm = $id_ChoixFilm;
 
         return $this;
     }
 
-    public function getIdSondage(): ?choixfilm
-    {
-        return $this->id_sondage;
-    }
-
-    public function setIdSondage(choixfilm $id_sondage): static
-    {
-        $this->id_sondage = $id_sondage;
-
-        return $this;
-    }
+    
 
     /**
      * @return Collection<int, Rating>

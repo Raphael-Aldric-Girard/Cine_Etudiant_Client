@@ -1,0 +1,28 @@
+{% extends "base.html.twig" %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block title %}les films du sondage en cours{% endblock %}
+
+{% block body %}
+
+<section class="hero">
+
+{% for error in app.flashes('error') %}
+    {{ error }}
+{% endfor %}
+
+
+
+<!-- va afficher tous les films qui ont été projetés -->
+{% for historique in historiques %}
+    <p>{{ historique.id_ChoixFilm.film.title }}</p>
+    <img src="{{ historique.id_ChoixFilm.film.posterPath }}" alt="{{ historique.id_ChoixFilm.film.title }}">
+
+    <a href="{{ path('app_rating_note', {'historique_id': historique.id, 'choix_film': historique.id_ChoixFilm.id}) }}">noter ce film</a>
+
+</section>
+{% endfor %}
+{% endblock %}
