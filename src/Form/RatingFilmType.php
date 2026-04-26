@@ -25,14 +25,7 @@ class RatingFilmType extends AbstractType
                 ]
             ]
             )
-            ->add('id_MovieLover', EntityType::class, [
-                'class' => MovieLover::class,
-                'choice_label' => 'id',
-            ])
-            ->add('date_histo', EntityType::class, [
-                'class' => Historique::class,
-                'choice_label' => 'id',
-            ])
+            
         ;
     }
 

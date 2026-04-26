@@ -14,7 +14,9 @@
     {{ error }}
 {% endfor %}
 
-
+{% for success in app.flashes('success') %}
+    {{ success }}
+{% endfor %}
 
 <!-- va afficher tous les films qui ont été projetés -->
 {% for historique in historiques %}

@@ -11,6 +11,8 @@ use App\Repository\HistoriqueRepository;
 use App\Entity\Rating;
 use App\Form\RatingFilmType;
 use App\Repository\RatingRepository;
+use Symfony\Component\HttpFoundation\Request;
+use Doctrine\ORM\EntityManagerInterface;
 
 
 final class RatingController extends AbstractController
@@ -37,36 +39,55 @@ final class RatingController extends AbstractController
 
     // route pour aller mettre la note et le commentaire d'un utilisateur par rapport au film dans la table rating
      #[Route('/rating/new/{historique_id},{choix_film}', name: 'app_rating_note')]
-     public function note($historique_id, int $choix_film, RatingRepository $ratingRepository, HistoriqueRepository $historiqueRepository): Response{
-        /** @var MovieLover $user */
-            $user = $this->getUser();
-
-
-        $historique = $historiqueRepository->find($historique_id);
+     public function note(
+        Request $request, 
+        EntityManagerInterface $entityManager,
+        $historique_id, 
+        int $choix_film, 
+        RatingRepository $ratingRepository, 
+        HistoriqueRepository $historiqueRepository
         
-
-        // on regarde si l'utilisateur a déjà noté le film
-        $aDejaVote = $ratingRepository->findOneBy([
-            'id_MovieLover' => $user->getId(),
-
-            'date_histo' => $historique->getDateHisto(),
-        ]);
-
-        if ($aDejaVote){
-            // si l'utilisateur a déjà noré le film, on renvoit sur la page des films avec un message "vous avez déjà noté ce film"
-            return $this->redirectToRoute('app_rating', [
-                'message' => 'Vous avez déjà noté ce film.'
-            ]);
-        }
+        ): Response{
 
         //on crée une nouvelle note
         $rating = new Rating();
-        $rating->setIdMovieLover($user);
-        $rating->setDateHisto($historique->getDateHisto());
+        
+        $form = $this->createForm(RatingFilmType::class, $rating);
+        $form->handleRequest($request);
 
+        if ($form->isSubmitted()) {
+
+            /** @var MovieLover $user */
+                $user = $this->getUser();
+
+
+            $historique = $historiqueRepository->find($historique_id);
+
+            // on regarde si l'utilisateur a déjà noté le film
+            $aDejaVote = $ratingRepository->findOneBy([
+                'id_MovieLover' => $user->getId(),
+
+                'date_histo' => $historique,
+            ]);
+
+            if ($aDejaVote){
+                // si l'utilisateur a déjà noré le film, on renvoit sur la page des films avec un message "vous avez déjà noté ce film"
+                return $this->redirectToRoute('app_rating', [
+                    'message' => 'Vous avez déjà noté ce film.'
+                ]);
+            }
+            $rating->setIdMovieLover($user);
+            $rating->setDateHisto($historique);
+            $entityManager->persist($rating);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Votre note a été enregistrée !');
+            return $this->redirectToRoute('app_home');
+        }
         return $this->render('rating/new.html.twig', [
-            'form' => $this->createForm(RatingFilmType::class)->createView(),
+            'form' => $form->createView(),
         ]);
+
      }
 }
 
